@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111619">
-<title>잔향 — 도시의 소문 / Prototype Mark-2</title>
+<title>잔향 — 도시의 소문 / Prototype Mark-3</title>
 <style>
 :root{
  --bg:#101518;--panel:#192126;--panel2:#202b31;--panel3:#111a1e;--line:#39474d;
@@ -23,6 +23,69 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-
 .active-card{margin-bottom:13px;border-color:#746447;background:linear-gradient(130deg,#2a2922,#1b2428)}.active-card h3{font-size:21px;margin:7px 0}.clues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}.clue{border:1px solid var(--line);background:#202b30;padding:12px;min-height:145px;text-align:left;display:flex;flex-direction:column;gap:7px}.clue:hover{border-color:#9e8b65}.clue:disabled{opacity:.8;cursor:default}.clue.found{border-color:#648674;background:#1e2b25}.clue b{font-weight:500;font-size:13px;line-height:1.4}.clue span{font-size:10px;color:var(--muted);line-height:1.55}.clue .trust{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:5px;font:9px Arial,sans-serif;color:#c0c8c4}.trust.high{color:#a9d1b4}.trust.mid{color:#e0c28a}.trust.low{color:#dba39a}.report{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.field,select{background:#11191d;border:1px solid var(--line);color:var(--text);padding:10px;width:100%;border-radius:2px;font-size:12px}.field:focus,select:focus{outline:1px solid var(--blue)}label{font-size:11px;color:var(--muted)}
 .grid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini-card{border:1px solid var(--line);background:#1e282d;padding:13px}.mini-card p{font-size:11px;color:var(--muted);line-height:1.65;margin:6px 0}.log{display:flex;flex-direction:column;gap:9px;max-height:290px;overflow:auto}.log-item{border-left:2px solid #667d86;padding:2px 0 2px 10px;color:#aeb9b7;font-size:11px;line-height:1.55}.log-item b{color:#e3e3d9;font-weight:500}.balance{font-size:24px;color:var(--amber);margin:7px 0}.big-number{font-size:28px;color:#e5d4b3;margin:6px 0}.modal-overlay{position:fixed;inset:0;background:#070a0cbd;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal-overlay.open{display:flex}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#1a2327;border:1px solid #627279;box-shadow:0 25px 80px #000b;padding:21px}.modal h2{font-weight:500;font-size:23px;margin:7px 0 10px}.modal p{font-size:12px;color:#b9c4c0;line-height:1.75}.modal .close{float:right}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.offer{font-size:25px;color:var(--amber);margin:8px 0 14px}.counter{background:#263239;border-left:3px solid var(--blue);padding:11px;margin:11px 0;color:#d0d9d5;font-size:12px;line-height:1.6}.pill{display:inline-block;border:1px solid var(--line);padding:3px 7px;font-size:9px;color:#bbc5c1;margin:2px 4px 2px 0}.checkbox-line{display:flex;gap:8px;align-items:flex-start;margin:12px 0;color:#d0d7d3;font-size:11px;line-height:1.55}.checkbox-line input{margin-top:2px;accent-color:#c2a06b}.footer{border-top:1px solid var(--line);padding-top:14px;margin-top:23px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#82908e;font:9px Arial,sans-serif;letter-spacing:.07em}.footer button{font-size:10px;padding:5px 8px}
 @media(max-width:800px){.shell{padding:15px 12px 32px}.topbar{align-items:flex-start;flex-direction:column}.stats{justify-content:flex-start}.hero{align-items:flex-start;flex-direction:column}.daybox{text-align:left}.board,.layout,.layout.equal{grid-template-columns:1fr}.clues{grid-template-columns:1fr}.clue{min-height:0}.contract{min-height:160px}.page-head{align-items:flex-start;flex-direction:column}.page-head>.btn{width:100%}.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{padding:10px 5px;font-size:11px}.grid-cards{grid-template-columns:1fr}.brand h1{font-size:27px}}
+
+/* MARK-3: investigation / notebook / six-question report */
+.clock-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:7px 10px;background:#111a1e;color:var(--amber);font:12px Arial,sans-serif;letter-spacing:.08em}
+.invest-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
+.invest-tabs button{border:1px solid var(--line);background:#182126;color:var(--muted);padding:9px 13px;border-radius:3px;font-size:12px}
+.invest-tabs button.active{background:#35434a;border-color:#9aaeb0;color:var(--text)}
+.invest-grid{display:grid;grid-template-columns:minmax(245px,.82fr) minmax(0,1.45fr);gap:13px}
+.location-list{display:flex;flex-direction:column;gap:9px}
+.location-card{border:1px solid var(--line);background:#1c272c;padding:12px}
+.location-card h4{margin:0 0 5px;font-size:14px;font-weight:500}
+.location-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.target-list{display:flex;flex-direction:column;gap:6px}
+.target-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;background:#111a1e;border:1px solid #35444a;padding:10px;color:var(--text);font-size:12px}
+.target-btn.active{border-color:var(--amber);background:#2a2922}
+.target-btn:disabled{opacity:.58}
+.target-detail{min-height:210px}
+.action-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.action-choice{background:#202b30;border:1px solid var(--line);padding:11px;text-align:left;font-size:12px;line-height:1.5;min-height:64px}
+.action-choice strong{display:block;font-weight:500;margin-bottom:3px}
+.action-choice small{color:var(--muted);font-size:10px}
+.action-choice:disabled{opacity:.42;cursor:not-allowed}
+.invest-result{border-left:3px solid var(--blue);background:#172328;padding:11px 12px;margin-top:12px;font-size:12px;line-height:1.75}
+.invest-result.good{border-color:var(--green)}.invest-result.warn{border-color:var(--amber)}.invest-result.bad{border-color:var(--red)}
+.unlock-notice{border:1px solid #567b73;background:#172723;color:#c1e0d2;padding:11px 13px;margin:10px 0;font-size:12px;line-height:1.65}
+.night-box{border:1px solid #6e607e;background:linear-gradient(140deg,#282431,#1a2028);padding:13px;margin-top:12px}
+.night-box h4{color:#d4c3e5;margin:0 0 6px;font-size:13px}
+.night-choice{width:100%;display:block;text-align:left;background:#242434;border:1px solid #5b5269;padding:9px;margin-top:7px;font-size:11px}
+.case-color{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.notebook-canvas{position:relative;min-height:330px;border:1px solid var(--line);background:linear-gradient(180deg,#151f23,#11191d);overflow:hidden;margin:12px 0;padding:12px}
+.notebook-canvas:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.notebook-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.evidence-node{position:absolute;width:44%;min-height:80px;text-align:left;border:1px solid #58666b;background:#222e33;padding:10px;z-index:2;box-shadow:0 5px 12px #0005;border-radius:2px}
+.evidence-node.selected{border:2px solid var(--amber);background:#302c22}
+.evidence-node .node-title{display:block;font-size:12px;margin:4px 0;font-weight:600}
+.evidence-node .node-desc{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.evidence-node .node-source{display:block;color:#9aa8a5;font-size:9px;margin-top:6px}
+.connection-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:11px;line-height:1.6}
+.connection-item p{color:var(--muted);margin:4px 0 0}
+.note-area{width:100%;min-height:115px;background:#111a1e;border:1px solid var(--line);color:var(--text);padding:11px;font:inherit;line-height:1.7;resize:vertical}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.report-field{border:1px solid var(--line);background:#1c272c;padding:12px;min-width:0}
+.report-field h4{margin:0 0 5px;font-size:14px;font-weight:500}
+.report-field .prompt{font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.5}
+.report-answer{width:100%;min-height:54px;resize:vertical;background:#111a1e;border:1px solid #45545a;color:var(--text);padding:9px;font:inherit;line-height:1.6}
+.report-reason{width:100%;min-height:48px;resize:vertical;background:#111a1e;border:1px solid #45545a;color:var(--text);padding:9px;font:inherit;line-height:1.6;margin-top:7px}
+.report-field .reason-label{display:block;margin-top:9px;color:#bcc7c3;font-size:10px}
+.node-actions{display:flex;gap:6px;flex-wrap:wrap}
+.evidence-picker{border-top:1px solid #35434a;margin-top:9px;padding-top:8px}
+.evidence-picker summary{cursor:pointer;font-size:10px;color:#c0cbc8}
+.evidence-options{display:flex;flex-direction:column;gap:5px;margin-top:7px}
+.evidence-options label{display:flex;gap:7px;align-items:flex-start;font-size:10px;color:var(--muted);line-height:1.45}
+.evidence-options input{margin-top:2px;accent-color:var(--amber)}
+.report-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.report-result{background:#202b30;border:1px solid var(--line);padding:9px;font-size:11px;line-height:1.55}
+.report-result b{display:block;margin-bottom:4px}
+.small-muted{font-size:10px;color:var(--muted);line-height:1.6}
+@media(max-width:800px){
+ .invest-grid{grid-template-columns:1fr}.action-list{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr}
+ .notebook-canvas{min-height:420px}.evidence-node{width:46%;min-height:90px;padding:8px}
+ .report-result-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){.report-result-grid{grid-template-columns:1fr}.evidence-node{width:47%;font-size:10px}.node-title{font-size:11px!important}}
+
 </style>
 </head>
 <body>
@@ -34,6 +97,7 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-
    <div class="stat">평판<b id="rep">0</b></div>
    <div class="stat">오늘의 의뢰<b id="daily">0 / 4</b></div>
    <div class="stat">보안 등급<b id="securityTop">0</b></div>
+    <div class="stat">현재 시각<b id="gameClock">08:00</b></div>
   </div>
  </header>
  <section class="hero">
@@ -50,7 +114,7 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-
   <button data-tab="ledger">회계 장부</button>
  </nav>
  <main id="mainContent"></main>
- <footer class="footer"><span>AFTERTONE / PROTOTYPE MARK-2</span><span>저장: 이 브라우저의 로컬 저장소 · 기존 0.1 저장 데이터 이어받기 지원</span><button class="btn ghost" id="resetBtn">진행 상황 초기화</button></footer>
+ <footer class="footer"><span>AFTERTONE / PROTOTYPE MARK-3</span><span>저장: 이 브라우저의 로컬 저장소 · 기존 Mark-2 저장 데이터 이어받기 지원</span><button class="btn ghost" id="resetBtn">진행 상황 초기화</button></footer>
 </div>
 <div class="modal-overlay" id="modalOverlay"><div class="modal" id="modal"></div></div>
 <script>
@@ -117,15 +181,151 @@ const GEAR=[
  {id:'cabinet',name:'잠금식 자료 보관함',price:5200,desc:'자료실 도난 사고 발생 확률을 낮춘다.'},
  {id:'guide',name:'구역 안내 자료집',price:1200,desc:'지역별 금기와 현지 규칙을 정리한 자료집.'}
 ];
-const freshState=()=>({version:2,day:1,money:2000,rep:0,acceptedToday:0,active:null,completed:[],available:['001','002','003','004'],nextPool:['005','006','007','008'],cooldowns:{},logs:[{day:1,text:'잔향의 하루가 시작되었다. 게시판을 확인하자.'}],unlockedMain:false,salary:0,weeklyIncome:0,taxArrears:0,taxMisses:0,rentArrears:0,rentMisses:0,security:0,damagedFiles:[],archives:[],relations:Object.fromEntries(Object.entries(FACTIONS).map(([k,v])=>[k,v.value])),gear:[],intelTokens:0,clawNotice:false,restrictedUntil:0,lastSettlement:null});
+
+const CASE_COLORS={'001':'#70aaa4','002':'#c87972','003':'#aa91c9','004':'#c6a46b','005':'#7e9fc4','006':'#9da9a8','007':'#c9829f','008':'#8fa9a0'};
+const RELATION_TYPES=[
+ {id:'contradiction',name:'모순'}, {id:'association',name:'연관성'}, {id:'cause',name:'원인과 결과'},
+ {id:'samePerson',name:'동일 인물 가능성'}, {id:'time',name:'시간적 관계'}, {id:'confirm',name:'사실 확인'}, {id:'custom',name:'직접 설명'}
+];
+const CASE_TARGETS={
+ '001':[
+  {location:'관리실',name:'건물 도면',desc:'관리실 책상 위에 오래된 도면이 펼쳐져 있다. 종이 가장자리가 닳았지만 층수 표기는 비교적 선명하다.',method:'compare'},
+  {location:'경비실',name:'경비 일지',desc:'경비실 책상에는 날짜별 근무 기록이 묶여 있다. 특정 시각에 표시가 반복되어 있다.',method:'compare'},
+  {location:'4층 복도',name:'폐쇄된 계단 흔적',desc:'복도 끝 벽면은 주변보다 보수 흔적이 짙다. 벽 아래쪽에 오래된 먼지가 쌓여 있다.',method:'trace'}
+ ],
+ '002':[
+  {location:'배송 업체 사무실',name:'배달 기록',desc:'배송 장부의 마지막 목적지에 수정 흔적이 남아 있다. 원래 기록과 수정된 기록을 비교할 수 있다.',method:'compare'},
+  {location:'인근 상점',name:'목격자 진술',desc:'상인은 마지막 배송이 있던 날의 일을 기억하고 있다. 다만 기억이 정확한지는 확인해야 한다.',method:'interview'},
+  {location:'빈 창고',name:'분실된 표식',desc:'창고 바닥 한쪽에 작은 표식이 남아 있다. 먼지와 발자국이 주변에 모여 있다.',method:'trace'}
+ ],
+ '003':[
+  {location:'골목 상점',name:'상점의 진열장',desc:'인형이 놓인 진열장은 유리 면이 여러 방향으로 꺾여 있다. 주변 조명이 유리에 반사된다.',method:'trace'},
+  {location:'상점 보관실',name:'야간 사진',desc:'상점 주인이 보관한 야간 사진 여러 장이 날짜별로 정리되어 있다.',method:'compare'},
+  {location:'인근 수선점',name:'인형 수선 기록',desc:'수선점 장부에는 최근 작업 내역이 적혀 있다. 인형의 외형과 기록을 대조할 수 있다.',method:'compare'}
+ ],
+ '004':[
+  {location:'우편함 앞',name:'종이의 흔적',desc:'편지의 종이 가장자리가 일정한 간격으로 잘려 있다. 종이 결을 살펴볼 수 있다.',method:'trace'},
+  {location:'문구점',name:'잉크 자국',desc:'편지에 사용된 잉크가 종이 표면에 번진 형태가 남아 있다. 접힌 자국과 함께 확인해야 한다.',method:'compare'},
+  {location:'우편함 안쪽',name:'우편함의 흠집',desc:'우편함 안쪽 모서리에 작은 금속 조각과 긁힌 자국이 있다.',method:'trace'}
+ ],
+ '005':[
+  {location:'빈 객차',name:'객차 내부',desc:'객차 안의 전화기는 연결선이 끊겨 있다. 수화기 안쪽에는 다른 부분보다 먼지가 적다.',method:'trace'},
+  {location:'역무실',name:'역무 기록',desc:'전화벨이 울렸다는 시각의 전력 사용량 기록을 열람할 수 있다.',method:'compare'},
+  {location:'폐쇄 방송실',name:'폐쇄 방송실',desc:'오래된 방송 장치와 정리되지 않은 선들이 남아 있다. 선의 연결 상태를 확인할 수 있다.',method:'trace'}
+ ],
+ '006':[
+  {location:'맞은편 건물',name:'건물 배치도',desc:'두 건물의 위치와 창문 방향이 표시된 배치도다. 실제 거리와 각도를 비교할 수 있다.',method:'compare'},
+  {location:'경비 초소',name:'목격 시간',desc:'야간 경비 근무표와 목격 기록이 함께 보관되어 있다.',method:'interview'},
+  {location:'창문 앞',name:'유리 표면',desc:'창문 바깥쪽에는 오래된 반사 필름이 남아 있다. 표면의 각도와 빛 반사를 살펴볼 수 있다.',method:'trace'}
+ ],
+ '007':[
+  {location:'수신자 면담',name:'인쇄 흔적',desc:'두 사람이 받은 명함을 나란히 놓고 종이와 인쇄 상태를 비교할 수 있다.',method:'trace'},
+  {location:'인쇄소',name:'필체 대조',desc:'명함 뒷면의 문장을 인쇄소 보관 자료와 비교할 수 있다.',method:'compare'},
+  {location:'우편 중계함',name:'전달 경로',desc:'두 명함이 거쳐 간 중계함의 기록이 남아 있다. 시간과 이동 경로를 대조할 수 있다.',method:'compare'}
+ ],
+ '008':[
+  {location:'보관함 구역',name:'기록표 원본',desc:'현재 기록표와 이전 기록표를 나란히 놓고 변경된 부분을 확인할 수 있다.',method:'compare'},
+  {location:'보관함 앞',name:'잠금 장치',desc:'잠금 장치의 표면과 주변에는 사용 흔적이 남아 있다.',method:'trace'},
+  {location:'관리 사무실',name:'교대 기록',desc:'담당자 교대 시간과 기록표 수정 시각을 비교할 수 있는 근무 기록이다.',method:'compare'}
+ ]
+};
+const INSIGHT_RULES={
+ '001':{pair:[0,1],relation:'contradiction',title:'새벽 2시 13분의 소리 경로',text:'건물은 4층까지만 등록되어 있지만, 소리는 매일 같은 시각에 들렸다. 4층 끝의 폐쇄된 계단이 소리를 전달했을 가능성을 확인할 필요가 있다.'},
+ '002':{pair:[0,1],relation:'association',title:'창고 입출입 경로 재구성',text:'배송 기록의 목적지 수정과 목격자의 진술이 이어진다. 창고를 중심으로 마지막 이동 경로를 다시 구성할 수 있다.'},
+ '003':{pair:[0,1],relation:'cause',title:'야간 조명 재현',text:'진열장의 반사 구조와 촬영 시각의 조명 방향을 함께 확인하면 인형의 표정이 달라 보이는 조건을 재현할 수 있다.'},
+ '004':{pair:[0,1],relation:'association',title:'편지 재질 교차 분석',text:'종이와 잉크의 흔적을 함께 비교하면 편지가 만들어진 순서와 사용된 자료의 출처를 좁힐 수 있다.'},
+ '005':{pair:[1,2],relation:'cause',title:'방송 장치 전력 흔적 확인',text:'전력 사용량이 증가한 시각과 방송 장치의 연결 상태를 대조할 수 있다.'},
+ '006':{pair:[0,2],relation:'confirm',title:'반사 각도 재현',text:'건물 배치와 유리 필름의 방향을 함께 확인해 보이는 방의 위치를 재현할 수 있다.'},
+ '007':{pair:[0,2],relation:'association',title:'명함 전달 경로 추적',text:'같은 인쇄 묶음과 동일한 중계함 기록을 바탕으로 전달 경로를 재구성할 수 있다.'},
+ '008':{pair:[1,2],relation:'time',title:'교대 시간 재고 대조',text:'잠금 장치에는 강제 개방 흔적이 없고 기록표 수정은 교대 시각과 겹친다. 교대 전후의 인수인계 내역을 확인할 수 있다.'}
+};
+const REPORT_FIELDS=[
+ {id:'who',label:'누가?',prompt:'사건에 관련된 인물 또는 주체는 누구인가?'},
+ {id:'when',label:'언제?',prompt:'사건은 언제 발생했는가?'},
+ {id:'where',label:'어디서?',prompt:'사건의 장소는 어디인가?'},
+ {id:'what',label:'무엇을?',prompt:'실제로 어떤 일이 벌어졌는가?'},
+ {id:'how',label:'어떻게?',prompt:'사건은 어떤 과정이나 방법으로 발생했는가?'},
+ {id:'why',label:'왜?',prompt:'사건이 발생한 원인이나 동기는 무엇인가?'}
+];
+// The prototype checks key concepts rather than requiring an exact sentence.
+// An explicit "확인 불가" is correct where the available evidence cannot identify an answer.
+const REPORT_TRUTHS={
+ '001':{
+  who:{groups:[['확인 불가','특정할 수 없','알 수 없','불명']],evidence:[0,1,2]},
+  when:{groups:[['새벽'],['2시 13분','2:13','02:13']],evidence:[1]},
+  where:{groups:[['4층'],['벽 뒤','계단','관리용 공간']],evidence:[0,2]},
+  what:{groups:[['발소리','발걸음'],['5층','존재하지 않는 층']],evidence:[0,1]},
+  how:{groups:[['관리용 계단','폐쇄된 계단','벽 뒤 통로'],['소리가 전달','울려 퍼','들리']],evidence:[1,2]},
+  why:{groups:[['관리용 공간','건물 구조','숨겨진 계단'],['소리가 전달','착각','5층처럼']],evidence:[0,2]}
+ },
+ '002':{
+  who:{groups:[['배달부']],evidence:[0,1,2]},
+  when:{groups:[['마지막 배송','마지막 배달','배송 당일','확인 불가','알 수 없']],evidence:[0,1]},
+  where:{groups:[['빈 창고','창고']],evidence:[0,2]},
+  what:{groups:[['창고에 들어','창고를 조사','행방이 끊','돌아오지']],evidence:[0,1,2]},
+  how:{groups:[['배송 기록','목적지 수정','배송지가 바뀐'],['창고']],evidence:[0,1]},
+  why:{groups:[['확인 불가','알 수 없','원인은 밝혀지지','추가 조사']],evidence:[1,2]}
+ },
+ '003':{
+  who:{groups:[['목격자','상점 손님','손님','확인 불가']],evidence:[0,1]},
+  when:{groups:[['간판이 켜진 뒤','간판 점등','야간','밤']],evidence:[1]},
+  where:{groups:[['상점','진열장']],evidence:[0,1]},
+  what:{groups:[['인형'],['표정이 변','웃는 표정','입 모양']],evidence:[0,2]},
+  how:{groups:[['반사','조명','그림자'],['수선','빛의 방향','각도']],evidence:[0,1,2]},
+  why:{groups:[['착시','반사','조명','빛의 각도']],evidence:[0,1]}
+ },
+ '004':{
+  who:{groups:[['확인 불가','특정할 수 없','작성자 불명','보낸 사람을 알 수 없']],evidence:[0,1,2]},
+  when:{groups:[['반복','며칠째','며칠마다','정확한 시점은 확인 불가','확인 불가']],evidence:[1,2]},
+  where:{groups:[['같은 우편함','우편함']],evidence:[0,2]},
+  what:{groups:[['편지'],['이름이 없','익명','보낸 사람도 받는 사람도']],evidence:[0,1]},
+  how:{groups:[['장부 용지','오래된 종이'],['잘라','우편함에']],evidence:[0,2]},
+  why:{groups:[['확인 불가','알 수 없','동기는 확인되지','불명']],evidence:[0,1]}
+ },
+ '005':{
+  who:{groups:[['방송 장치','방송실 장치','폐쇄 방송']],evidence:[1,2]},
+  when:{groups:[['매일','같은 시각','정확한 시각은 확인 불가','확인 불가']],evidence:[1]},
+  where:{groups:[['빈 객차','객차'],['방송실','폐쇄 방송실']],evidence:[0,2]},
+  what:{groups:[['전화벨','전화가 울','전화기']],evidence:[0,1]},
+  how:{groups:[['통신선','연결선'],['신호','방송 장치']],evidence:[0,2]},
+  why:{groups:[['전력','전력 사용량','방송 장치가 작동']],evidence:[1,2]}
+ },
+ '006':{
+  who:{groups:[['목격자','경비원','확인 불가']],evidence:[0,1]},
+  when:{groups:[['간판이 켜진 뒤','간판 점등','야간','밤']],evidence:[1]},
+  where:{groups:[['맞은편 건물','창문','창문 너머']],evidence:[0,2]},
+  what:{groups:[['존재하지 않는 방','방처럼 보','방이 보']],evidence:[0,1]},
+  how:{groups:[['반사','각도','유리 필름'],['빛이 겹','겹쳐 보']],evidence:[0,2]},
+  why:{groups:[['착시','반사','빛의 방향','시각적 착각']],evidence:[0,2]}
+ },
+ '007':{
+  who:{groups:[['확인 불가','발신자 불명','특정할 수 없','보낸 사람을 알 수 없']],evidence:[0,1,2]},
+  when:{groups:[['확인 불가','정확한 시점','전달되기 전']],evidence:[1,2]},
+  where:{groups:[['우편 중계함','중계함']],evidence:[2]},
+  what:{groups:[['명함'],['두 사람','두 명','같은 명함']],evidence:[0,1]},
+  how:{groups:[['같은 중계함','중계함을 거쳐','전달 경로']],evidence:[0,2]},
+  why:{groups:[['확인 불가','알 수 없','의도는 확인되지','동기 불명']],evidence:[1,2]}
+ },
+ '008':{
+  who:{groups:[['담당자','교대 담당자','근무자']],evidence:[2]},
+  when:{groups:[['교대 시각','교대 시간','교대할 때']],evidence:[2]},
+  where:{groups:[['보관함','기록표','보관함 구역']],evidence:[0,1]},
+  what:{groups:[['기록표'],['바뀌','수정','교체']],evidence:[0,2]},
+  how:{groups:[['교대 과정','인수인계','업무 인계'],['기록표','수정','교체']],evidence:[0,2]},
+  why:{groups:[['인수인계','교대 과정','업무 인계'],['오류','잘못','실수']],evidence:[0,2]}
+ }
+};
+const makeInvestigationState=()=>({view:'field',selectedTarget:null,currentLocation:null,targetStates:{},morningFlags:[],nightFollowed:[],nightEvents:[],lastEvent:'',extraClues:[],connections:[],unlockedInsights:[],followUpDone:false,notifications:[],notes:'',pendingNode:null,reportDraft:{}});
+
+const freshState=()=>({version:3,day:1,timeMinutes:480,money:2000,rep:0,acceptedToday:0,active:null,completed:[],available:['001','002','003','004'],nextPool:['005','006','007','008'],cooldowns:{},logs:[{day:1,text:'잔향의 하루가 시작되었다. 게시판을 확인하자.'}],unlockedMain:false,salary:0,weeklyIncome:0,taxArrears:0,taxMisses:0,rentArrears:0,rentMisses:0,security:0,damagedFiles:[],archives:[],relations:Object.fromEntries(Object.entries(FACTIONS).map(([k,v])=>[k,v.value])),gear:[],intelTokens:0,clawNotice:false,restrictedUntil:0,lastSettlement:null});
 function loadState(){
  let saved=null;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')}catch{}
  if(!saved||typeof saved!=='object')return freshState();
  const base=freshState();
- const merged={...base,...saved,version:2};
+ const merged={...base,...saved,version:3};
  // Prototype 0.1 migration: preserve money, day, reputation, cases and logs.
  merged.money=Number.isFinite(Number(saved.money))?Number(saved.money):base.money;
- merged.day=Math.max(1,Number(saved.day)||1);merged.rep=Number(saved.rep)||0;
+ merged.day=Math.max(1,Number(saved.day)||1);merged.timeMinutes=Number.isFinite(Number(saved.timeMinutes))?((Number(saved.timeMinutes)%1440)+1440)%1440:480;merged.rep=Number(saved.rep)||0;
  merged.acceptedToday=Number(saved.acceptedToday)||0;merged.active=saved.active||null;
  merged.completed=Array.isArray(saved.completed)?saved.completed:[];
  merged.available=Array.isArray(saved.available)?saved.available:base.available;
@@ -158,7 +358,7 @@ function refreshBoard(){
  }
 }
 function headerRender(){
- $('money').textContent=money(state.money);$('rep').textContent=state.rep;$('daily').textContent=`${state.acceptedToday} / 4`;$('securityTop').textContent=`${state.security}단계`;$('dayLabel').textContent=`제 ${state.day}일`;
+ $('money').textContent=money(state.money);$('rep').textContent=state.rep;$('daily').textContent=`${state.acceptedToday} / 4`;$('securityTop').textContent=`${state.security}단계`;$('dayLabel').textContent=`제 ${state.day}일`;if($('gameClock'))$('gameClock').textContent=clockLabel();
  const until=7-((state.day-1)%7);$('dayHint').textContent=`${until}일 뒤 정기 정산 · 하루는 직접 마감`;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentTab));
 }
@@ -290,7 +490,7 @@ function negotiation(id){
  show();
 }
 function acceptQuest(q,contract){
- state.active={id:q.id,contract,clues:[],dueDay:null,started:false,intelUsed:false};
+ state.active={id:q.id,contract,clues:[],dueDay:null,started:false,intelUsed:false,investigation:makeInvestigationState()};
  if(q.mode==='now'){state.active.dueDay=state.day+Math.max(0,q.days-1);state.active.started=true}
  if(q.mode==='next'){state.active.dueDay=state.day+q.days;state.active.started=true}
  if(q.mode==='date'){state.active.dueDay=state.day+q.days-1;state.active.started=true}
@@ -345,7 +545,7 @@ function endDay(){
  const closingDay=state.day;state.money+=SALARY;state.weeklyIncome+=SALARY;state.salary+=SALARY;log(`제 ${closingDay}일 월급 ${money(SALARY)} 지급.`);
  const incident=securityEvent();
  let settlement=null;if(closingDay%7===0)settlement=settleWeek();
- state.day++;state.acceptedToday=0;
+ state.day++;state.timeMinutes=480;state.acceptedToday=0;
  // Restore expired damage automatically after a few days.
  const restored=state.damagedFiles.filter(f=>f.restoreDay&&f.restoreDay<state.day);if(restored.length){state.damagedFiles=state.damagedFiles.filter(f=>!f.restoreDay||f.restoreDay>=state.day);log(`시간이 지나 ${restored.length}건의 자료가 부분 복구되었다.`)}
  let expired=null;if(state.active&&state.active.dueDay!==null&&state.day>state.active.dueDay){expired=qById(state.active.id);state.cooldowns[expired.id]=state.day+2;state.active=null;log(`${expired.title} — 기한 만료로 의뢰가 취소되었다. 보수는 지급되지 않았다.`)}
@@ -356,6 +556,176 @@ function endDay(){
  if(expired)body+=`<div class="notice red">${esc(expired.title)} 의뢰의 기한이 만료되어 자동 취소되었습니다.</div>`;
  body+=`<button class="btn primary" id="closeDailyReport">확인</button>`;openModal(body);$('closeDailyReport').onclick=closeModal;
 }
+
+// ========================= MARK-3 INVESTIGATION SYSTEM =========================
+function clockLabel(){const m=((Number(state.timeMinutes)||480)%1440+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function nightNow(){const h=Math.floor((state.timeMinutes||0)/60);return h>=22||h<6}
+function activeInv(){if(!state.active)return null;if(!state.active.investigation)state.active.investigation=makeInvestigationState();const inv=state.active.investigation;const base=makeInvestigationState();for(const [k,v] of Object.entries(base))if(inv[k]===undefined)inv[k]=v;return inv}
+function persistOnly(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){console.warn('Save failed',e)}}
+function saveInvestigation(){persistOnly();render()}
+function caseTargets(q){const meta=CASE_TARGETS[q.id]||[];return q.clues.map((c,i)=>({id:'t'+i,clueIndex:i,location:meta[i]?.location||'조사 장소',name:meta[i]?.name||c.name,desc:meta[i]?.desc||`${c.source}와 관련된 자료다. 주변 상황과 출처를 함께 확인해야 한다.`,method:meta[i]?.method||'trace',clue:c}))}
+function clockAdvance(minutes){const before=state.timeMinutes||480;state.timeMinutes=(before+minutes)%1440;const after=state.timeMinutes;if(state.active&&((before>=22*60||before<6*60)||(after>=22*60||after<6*60)))maybeNightEvent();}
+function maybeNightEvent(){const inv=activeInv();if(!inv||inv.nightEvents.length>=3)return;if(Math.random()>.19)return;const events=[
+ {title:'뜻밖의 목격자',text:'골목을 지나던 사람이 조사 중인 장소를 알아보고 짧은 이야기를 남겼다. 진술은 아직 확인되지 않았다.',kind:'info'},
+ {title:'낯선 인기척',text:'조사 장소 가까이에서 인기척이 들렸다. 더 머무르면 주의를 끌 수 있다.',kind:'caution'},
+ {title:'수상한 제보',text:'누군가 출처를 밝히지 않은 정보를 건넸다. 참고할 수는 있지만 사실로 단정할 수 없다.',kind:'uncertain'},
+ {title:'조사 방해',text:'주변 상황이 달라져 예정한 조사를 이어가기 어려워졌다. 다음 행동을 신중하게 골라야 한다.',kind:'caution'}
+ ];const e=events[Math.floor(Math.random()*events.length)];inv.lastEvent=`${e.title} — ${e.text}`;inv.nightEvents.push({day:state.day,time:clockLabel(),title:e.title,text:e.text,kind:e.kind});if(e.kind==='info'||e.kind==='uncertain'){inv.extraClues.push({id:'x'+inv.extraClues.length,name:e.title,text:e.text,source:'야간 돌발 사건',reliability:'low',verified:false});}log(`야간 조사: ${e.title}.`)}
+function currentDayMorningFlags(){const inv=activeInv();return (inv?.morningFlags||[]).filter(x=>x.day===state.day)}
+function renderActive(){
+ const a=state.active,q=a?qById(a.id):null;if(!a||!q)return '<div class="empty">진행 중인 의뢰가 없습니다.</div>';
+ const inv=activeInv(),d=district(q.district),color=CASE_COLORS[q.id]||'#8daebc',targets=caseTargets(q);
+ const tab=(id,label)=>`<button class="${inv.view===id?'active':''}" data-invest-view="${id}">${label}</button>`;
+ let html=`<div class="page-head"><div><h3 class="section-title">조사 진행 중</h3><div class="subtext">현장 관찰, 면담, 자료 대조를 통해 정보를 확보한다. 조사 행동을 수행하면 시간이 흐른다.</div></div><div style="text-align:right"><div class="clock-pill">◷ ${clockLabel()}</div><div class="small-muted">제 ${state.day}일 · ${nightNow()?'야간':'주간'}</div></div></div>`;
+ html+=`<section class="panel active-card"><div class="row"><div><div class="eyebrow">Active request · ${q.id}</div><h3>${esc(q.title)}</h3></div><span class="tag">${esc(q.difficulty)}</span></div><p class="small">${esc(q.rewardText)}</p><div class="meta"><span>계약 보수 ${money(a.contract)}</span><span>기한 ${a.dueDay===null?'첫 단서 확보 시 시작':'제 '+a.dueDay+'일까지'}</span><span>단서 ${a.clues.length} / ${q.clues.length}</span><span>${esc(d.name)}</span></div><div class="meter"><i style="width:${a.clues.length/Math.max(1,q.clues.length)*100}%"></i></div></section>`;
+ html+=`<div class="invest-tabs">${tab('field','현장 조사')}${tab('notebook','수첩 · '+(a.clues.length+inv.extraClues.length))}${tab('report','최종 보고')}</div>`;
+ if(inv.notifications.length){html+=`<div class="unlock-notice"><b>새로운 조사 가능성</b><br>${inv.notifications.slice(-2).map(esc).join('<br>')}</div>`;}
+ if(inv.view==='field'){
+  const groups=[...new Set(targets.map(t=>t.location))];
+  html+=`<div class="invest-grid"><section class="panel"><h3>조사 장소</h3><p class="small">장소를 선택하면 해당 위치에서 확인할 수 있는 대상을 살펴볼 수 있다. 장소 이동에는 30분이 소요된다.</p><div class="location-list">`;
+  groups.forEach(loc=>{const locTargets=targets.filter(t=>t.location===loc);html+=`<article class="location-card"><h4>${esc(loc)}</h4><p>${locTargets.length===1?'이곳에서 확인할 수 있는 조사 대상이 있다.':'여러 자료와 흔적이 남아 있다.'}</p><div class="target-list">${locTargets.map(t=>{const st=inv.targetStates[t.id]||{};return `<button class="target-btn ${inv.selectedTarget===t.id?'active':''}" data-target="${t.id}"><span>${esc(t.name)}</span><span class="tag ${a.clues.includes(t.clueIndex)?'good':st.inspected?'':' '}">${a.clues.includes(t.clueIndex)?'확인 완료':st.inspected?'조사 중':'미조사'}</span></button>`}).join('')}</div></article>`});
+  html+='</div></section><section class="panel target-detail"><h3>대상 상세 조사</h3>';
+  const selected=targets.find(t=>t.id===inv.selectedTarget);
+  if(!selected){html+=`<div class="empty">왼쪽에서 조사할 장소와 대상을 선택하세요.<br>대상을 고른 뒤 기본 관찰을 수행하면 추가 행동이 나타납니다.</div>`}
+  else{
+   const st=inv.targetStates[selected.id]||{inspected:false,actions:[]};
+   html+=`<div class="eyebrow">${esc(selected.location)}</div><h3 style="font-size:19px;margin:7px 0">${esc(selected.name)}</h3><p class="small">${esc(selected.desc)}</p>`;
+   if(!st.inspected){html+=`<div class="notice blue">아직 자세히 살펴보지 않았다. 먼저 기본 관찰을 진행하면 조사 방향을 선택할 수 있다.</div><button class="btn primary" data-observe="${selected.id}">기본 관찰 수행 · 10분</button>`}
+   else{
+    html+=`<div class="invest-result">${esc(st.observation||'대상의 기본적인 특징을 확인했다. 어느 부분을 더 살펴볼지 선택해야 한다.')}</div><h4 style="margin:13px 0 6px">추가 조사 행동</h4><p class="small">대상과 관련된 행동을 선택하세요. 적절한 방법을 고르면 핵심 정보를 확보할 수 있고, 다른 방법을 택하면 난이도에 따라 결과가 달라집니다.</p><div class="action-list">`;
+    const actions=[
+     {id:'trace',name:'주변 흔적을 자세히 살핀다',detail:'표면, 사용 흔적, 물리적 단서를 확인 · 20분',minutes:20},
+     {id:'compare',name:'기록과 시각을 대조한다',detail:'문서, 기록, 시간 정보를 비교 · 30분',minutes:30},
+     {id:'interview',name:'관련 인물에게 확인한다',detail:'증언과 설명을 추가로 확인 · 15분',minutes:15}
+    ];
+    actions.forEach(ac=>{const done=(st.actions||[]).includes(ac.id);const unavailable=ac.id==='interview'&&nightNow();if(unavailable){html+=`<div class="action-choice" style="opacity:.45"><strong>${ac.name}</strong><small>늦은 시간이라 면담할 인물을 찾기 어렵다. 오전이나 낮에 다시 시도할 수 있다.</small></div>`}else{html+=`<button class="action-choice" data-action="${ac.id}" data-action-target="${selected.id}" ${done?'disabled':''}><strong>${ac.name}</strong><small>${done?'이미 수행한 행동':ac.detail}</small></button>`}});
+    if(a.clues.length>0){const done=(st.actions||[]).includes('cross');html+=`<button class="action-choice" data-action="cross" data-action-target="${selected.id}" ${done?'disabled':''}><strong>확보한 단서와 대조한다</strong><small>${done?'이미 수행한 행동':'기존 단서를 활용한 추가 조사 · 20분'}</small></button>`}
+    if(state.gear.includes('camera')){const done=(st.actions||[]).includes('camera');html+=`<button class="action-choice" data-action="camera" data-action-target="${selected.id}" ${done?'disabled':''}><strong>카메라로 현장을 기록한다</strong><small>${done?'이미 수행한 행동':'장비 활용 · 20분'}</small></button>`}
+    if(state.gear.includes('recorder')){const done=(st.actions||[]).includes('recorder');html+=`<button class="action-choice" data-action="recorder" data-action-target="${selected.id}" ${done?'disabled':''}><strong>녹음기로 주변 소리를 기록한다</strong><small>${done?'이미 수행한 행동':'장비 활용 · 20분'}</small></button>`}
+    html+='</div>';
+    if(inv.unlockedInsights.includes(q.id)&&!inv.followUpDone){const rule=INSIGHT_RULES[q.id];html+=`<div class="unlock-notice"><b>수첩 연결로 열린 추가 조사</b><br>${esc(rule?.title||'새로운 조사 방향')}<br><button class="btn primary" data-insight-followup>연결한 가설을 현장에서 검증한다 · 30분</button></div>`}
+   }
+   if(a.clues.includes(selected.clueIndex)){const clue=q.clues[selected.clueIndex];html+=`<div class="invest-result good"><b>확인된 정보</b><br>${esc(clue.text)}<br><span class="small-muted">출처: ${esc(clue.source)} · 신뢰도 ${reliabilityLabel(clue.reliability)}</span></div>`}
+   else if((st.partial||[]).length){html+=`<div class="invest-result warn"><b>부분적으로 확인한 정보</b><br>${st.partial.map(esc).join('<br>')}</div>`}
+  }
+  const todayFlags=currentDayMorningFlags();
+  if(nightNow()&&todayFlags.length){html+=`<div class="night-box"><h4>야간 조사 가능성</h4><p class="small-muted">오늘 아침 조사한 대상의 기록을 바탕으로 새로운 선택지가 생겼다. 낮에는 확인할 수 없던 흔적일 수 있지만, 야간 돌발 상황이 발생할 수 있다.</p>${todayFlags.map(f=>{const t=targets.find(x=>x.id===f.targetId);return t&&!inv.nightFollowed.includes(f.targetId)?`<button class="night-choice" data-night-follow="${f.targetId}">아침에 살핀 '${esc(t.name)}'의 야간 흔적을 확인한다 · 25분</button>`:''}).join('')||'<span class="small-muted">오늘 아침 조사한 대상의 야간 추가 조사를 모두 마쳤다.</span>'}</div>`}
+  if(inv.lastEvent)html+=`<div class="invest-result warn"><b>야간 상황 기록</b><br>${esc(inv.lastEvent)}</div>`;
+  html+=`<div class="divider"></div><div class="row"><span class="small">현재 시간</span><b>${clockLabel()}</b></div><div class="row"><span class="small">지역 규칙</span><b>${esc(d.name)}</b></div><p class="small">${d.rules.map(esc).join(' · ')}</p>`;
+  html+='</section></div>';
+  html+=`<div class="panel" style="margin-top:13px"><div class="row"><h3>조사 도구 및 진행</h3><button class="btn" data-invest-view="notebook">수첩 열기</button></div><div class="row"><span class="small">확보 정보</span><b>${a.clues.length} / ${q.clues.length}</b></div><div class="row"><span class="small">오늘 아침에 조사한 대상</span><b>${todayFlags.length}개</b></div><div class="row"><span class="small">보유 정보 쪽지</span><b>${state.intelTokens}개</b></div><div class="actions"><button class="btn" id="useIntel" ${state.intelTokens<=0||a.intelUsed?'disabled':''}>정보원에게 교차 확인 · 쪽지 ${state.intelTokens}개</button><button class="btn danger" id="abandonQuest">의뢰 포기</button><button class="btn primary" id="endDay">하루 마감 →</button></div><div id="intelResult"></div></div>`;
+ }else if(inv.view==='notebook'){
+  html+=renderNotebook(q,a,inv,color);
+ }else{
+  html+=renderReport(q,a,inv);
+ }
+ return html;
+}
+function notebookNodes(q,a,inv){return [...a.clues.map(i=>({id:'clue:'+i,name:q.clues[i].name,text:q.clues[i].text,source:q.clues[i].source,reliability:q.clues[i].reliability})),...inv.extraClues.map((c,i)=>({id:'extra:'+i,name:c.name,text:c.text,source:c.source,reliability:c.reliability}))]}
+function renderNotebook(q,a,inv,color){
+ const nodes=notebookNodes(q,a,inv);
+ let html=`<section class="panel"><div class="row"><div><h3>잔향의 수첩</h3><p class="small">핵심 단서는 자동 기록된다. 카드 하나를 누른 뒤 다른 카드를 누르면 사건 고유의 색상으로 연결선이 생긴다.</p></div><span class="tag"><i class="case-color" style="background:${color}"></i>${esc(q.title)}</span></div>`;
+ if(!nodes.length){html+=`<div class="empty">아직 수첩에 등록된 핵심 단서가 없습니다.<br>현장 조사에서 정보를 확보하면 이곳에 나타납니다.</div>`}
+ else{
+  const rows=Math.ceil(nodes.length/2),height=Math.max(330,rows*160+24);
+  html+=`<div class="notebook-canvas" id="notebookCanvas" style="min-height:${height}px"><svg class="notebook-lines" id="notebookLines"></svg>`;
+  nodes.forEach((n,i)=>{const left=i%2===0?2:52,top=18+Math.floor(i/2)*158;const [kind,num]=n.id.split(':');const selected=inv.pendingNode===n.id;html+=`<button class="evidence-node ${selected?'selected':''}" data-note-node="${n.id}" style="left:${left}%;top:${top}px;border-top:3px solid ${color}"><span class="small-muted">${kind==='clue'?'핵심 단서':'추가 정보'} · ${kind==='clue'?'자료 '+(Number(num)+1):'추가 기록'}</span><span class="node-title">${esc(n.name)}</span><span class="node-desc">${esc(n.text)}</span><span class="node-source">${esc(n.source)} · 신뢰도 ${reliabilityLabel(n.reliability)}</span></button>`});
+  html+='</div>';
+ }
+ html+=`<div class="notice blue">연결 방법: 첫 번째 단서 카드와 두 번째 단서 카드를 차례로 누르세요. 관계 유형을 고르고 직접 설명을 작성하면 선과 연결 기록이 저장됩니다. 기존 관계는 수정하거나 삭제할 수 있습니다.</div>`;
+ html+=`<div class="divider"></div><h3>연결된 관계</h3>`;
+ if(!inv.connections.length)html+='<p class="small">아직 연결한 단서가 없습니다.</p>';
+ else inv.connections.forEach((c,i)=>{const left=notebookNodeName(c.a,q,inv),right=notebookNodeName(c.b,q,inv),type=RELATION_TYPES.find(t=>t.id===c.type)?.name||'직접 설명';html+=`<div class="connection-item"><div><b style="color:${color}">${esc(left)} ↔ ${esc(right)}</b><div>${esc(type)}</div><p>${esc(c.explanation)}</p>${c.insight?' <span class="tag good">새 조사 방향 해금</span>':''}</div><div class="node-actions"><button class="btn" data-edit-connection="${i}">수정</button><button class="btn danger" data-delete-connection="${i}">삭제</button></div></div>`});
+ html+=`<div class="divider"></div><div class="row"><div><h3>개인 메모</h3><p class="small">확인된 사실과 구분하여 자유롭게 생각을 적어둘 수 있다.</p></div><span class="tag">개인 기록</span></div><textarea class="note-area" id="notebookNotes" placeholder="의문점, 가설, 다음에 확인할 내용 등을 자유롭게 적어보세요.">${esc(inv.notes||'')}</textarea><div class="actions"><button class="btn" id="saveNotebookNotes">메모 저장</button><button class="btn" data-invest-view="field">조사로 돌아가기</button><button class="btn primary" data-invest-view="report">최종 보고 작성</button></div></section>`;
+ return html;
+}
+function notebookNodeName(id,q,inv){const [kind,n]=String(id).split(':');if(kind==='clue')return q.clues[Number(n)]?.name||'단서';return inv.extraClues[Number(n)]?.name||'추가 정보'}
+function renderReport(q,a,inv){
+ const nodes=notebookNodes(q,a,inv);let html=`<section class="panel"><div class="row"><div><h3>최종 사건 보고서</h3><p class="small">육하원칙에 따라 짧은 답을 작성하고, 수첩의 근거 단서와 그 이유를 첨부한다.</p></div><span class="tag">6개 항목</span></div><div class="notice blue">정확히 밝혀지지 않은 사실은 추측으로 채우지 말고 '확인 불가'라고 작성할 수 있다. 답변마다 근거 단서와 설명을 연결하면 최종 평가에 반영된다.</div><div class="report-grid">`;
+ REPORT_FIELDS.forEach(f=>{const draft=inv.reportDraft[f.id]||{text:'',evidence:[],reason:''};const selected=Array.isArray(draft.evidence)?draft.evidence.map(String):[];html+=`<article class="report-field"><h4>${f.label}</h4><div class="prompt">${f.prompt}</div><textarea class="report-answer" data-report-text="${f.id}" placeholder="핵심 내용을 짧게 작성하세요.">${esc(draft.text||'')}</textarea><details class="evidence-picker"><summary>근거 단서 첨부 (${selected.length}개 선택)</summary><div class="evidence-options">${nodes.length?nodes.map(n=>`<label><input type="checkbox" data-report-evidence="${f.id}" value="${esc(n.id)}" ${selected.includes(n.id)?'checked':''}><span>${esc(n.name)} · ${esc(n.source)} · 신뢰도 ${reliabilityLabel(n.reliability)}</span></label>`).join(''):'<span class="small-muted">아직 첨부할 단서가 없습니다.</span>'}</div></details><label class="reason-label" for="reason-${f.id}">이 단서를 근거로 선택한 이유</label><textarea class="report-reason" id="reason-${f.id}" data-report-reason="${f.id}" placeholder="첨부한 정보가 이 답변을 어떻게 뒷받침하는지 설명하세요.">${esc(draft.reason||'')}</textarea></article>`});
+ html+=`</div><div class="divider"></div><div class="row"><span class="small">확보한 핵심 단서</span><b>${a.clues.length} / ${q.clues.length}</b></div><div class="row"><span class="small">수첩 연결 관계</span><b>${inv.connections.length}개 · 추가 조사 방향 ${inv.unlockedInsights.length}개</b></div><div class="actions"><button class="btn" data-invest-view="notebook">수첩 확인</button><button class="btn" data-invest-view="field">조사 계속</button><button class="btn primary" id="submitReport">최종 보고 제출</button><button class="btn danger" id="abandonQuest">의뢰 포기</button></div></section>`;
+ return html;
+}
+function selectInvestView(view){const inv=activeInv();if(!inv)return;inv.view=view;inv.pendingNode=null;saveInvestigation()}
+function selectTarget(id){const inv=activeInv();if(!inv)return;const targets=caseTargets(qById(state.active.id)),t=targets.find(x=>x.id===id);if(!t)return;if(inv.currentLocation&&inv.currentLocation!==t.location){clockAdvance(30);log(`${inv.currentLocation}에서 ${t.location}(으)로 이동했다. 30분 경과.`)}inv.currentLocation=t.location;inv.selectedTarget=id;inv.view='field';saveInvestigation()}
+function observeTarget(id){const inv=activeInv(),q=qById(state.active.id),target=caseTargets(q).find(t=>t.id===id);if(!target)return;const st=inv.targetStates[id]||(inv.targetStates[id]={inspected:false,actions:[],partial:[]});if(st.inspected)return;const morning=state.timeMinutes>=6*60&&state.timeMinutes<12*60;clockAdvance(10);st.inspected=true;st.observation=`${target.desc} 자세히 살펴보니 ${target.method==='compare'?'기록의 출처와 작성 순서를 확인할 필요가 있다.':target.method==='interview'?'당사자의 기억과 진술을 다른 자료와 비교할 필요가 있다.':'표면과 주변에 남은 물리적 흔적을 확인할 필요가 있다.'}`;if(morning&&!inv.morningFlags.some(x=>x.targetId===id&&x.day===state.day)){inv.morningFlags.push({targetId:id,day:state.day});inv.notifications.push(`아침에 조사한 '${target.name}'의 내용이 기록되었다. 야간에 관련 선택지가 나타날 수 있다.`)}log(`${target.name} 기본 관찰 완료. 10분 경과.`);saveInvestigation()}
+function performTargetAction(id,action){
+ const inv=activeInv(),a=state.active,q=qById(a.id),target=caseTargets(q).find(t=>t.id===id);if(!target)return;const st=inv.targetStates[id]||(inv.targetStates[id]={inspected:true,actions:[],partial:[]});if(!st.inspected){alert('먼저 기본 관찰을 진행하세요.');return}if(action==='interview'&&nightNow()){alert('늦은 시간이라 면담할 인물을 찾기 어렵습니다. 오전이나 낮에 다시 시도하세요.');return}if((st.actions||[]).includes(action)){alert('이미 수행한 행동입니다.');return}
+ const times={trace:20,compare:30,interview:15,cross:20,camera:20,recorder:20};clockAdvance(times[action]||20);st.actions.push(action);
+ const correct=action===target.method||(action==='camera'&&target.method==='trace')||(action==='recorder'&&target.method==='interview');let result='',kind='warn';
+ if(correct){const clue=target.clueIndex;if(!a.clues.includes(clue)){a.clues.push(clue);result=`핵심 정보를 확인했다. ${q.clues[clue].text} (출처: ${q.clues[clue].source})`;kind='good';log(`${q.title} — '${q.clues[clue].name}' 단서를 확보했다.`);if(q.mode==='condition'&&!a.started){a.started=true;a.dueDay=state.day+q.days;log(`${q.title} — 첫 단서를 확보해 의뢰 기한이 시작되었다.`)}}else{result='이미 확보한 정보와 일치하는 부분을 다시 확인했다. 새로운 핵심 단서는 발견되지 않았다.';kind='good'}
+  if(action==='camera'&&!state.archives.some(x=>x.id===q.id))st.photo=true;
+ }else{
+  const partial=`조사 방법이 대상의 핵심과 맞지 않았다. ${target.name} 주변에서 추가 확인이 필요한 흔적만 남겼다.`;
+  if(q.difficulty==='쉬움'){st.partial.push(partial);result=`${partial} 핵심 정보는 아니지만 주변 정황을 기록했다.`;kind='warn'}
+  else if(q.difficulty==='어려움'){
+   const outcomes=[
+    ()=>{st.partial.push(partial);return '조사 방향을 잘못 잡아 시간이 더 소요되었다. 일부 흔적만 기록했다.'},
+    ()=>{const rumor=`출처가 확인되지 않은 이야기: ${target.name}과 관련해 서로 다른 설명이 돌고 있다.`;inv.extraClues.push({id:'x'+inv.extraClues.length,name:'출처 불명의 제보',text:rumor,source:'확인되지 않은 야간·현장 제보',reliability:'low',verified:false});return '출처가 불분명한 제보를 들었다. 사실 여부는 반드시 교차 확인해야 한다.'},
+    ()=>{st.partial.push(partial);return '현장 상황이 바뀌어 조사를 중단했다. 자료 일부만 확인했다.'},
+    ()=>{return '추가적인 정보는 찾지 못했다. 다른 조사 방법을 시도하는 편이 좋겠다.'}
+   ];const fn=outcomes[Math.floor(Math.random()*outcomes.length)];result=fn();kind='bad';clockAdvance(10);
+  }else{st.partial.push(partial);result=`${partial} 다른 자료와 대조하면 일부 의미를 확인할 수 있을 것 같다.`;kind='warn';clockAdvance(5)}
+ }
+ inv.lastEvent=`${target.name}: ${result}`;saveInvestigation();
+}
+function followNightTrail(id){const inv=activeInv(),q=qById(state.active.id),target=caseTargets(q).find(t=>t.id===id);if(!target||inv.nightFollowed.includes(id)||!nightNow())return;const eventCount=inv.nightEvents.length;clockAdvance(25);const surprise=inv.nightEvents.length>eventCount?`${inv.nightEvents[inv.nightEvents.length-1].title} — ${inv.nightEvents[inv.nightEvents.length-1].text}`:'';inv.nightFollowed.push(id);const text=`낮에 확인한 '${target.name}'과 관련된 야간 흔적을 확인했다. ${target.method==='compare'?'야간 기록의 시각이 낮에 확보한 자료와 연결된다.':target.method==='interview'?'낮에 만난 사람의 진술과 다른 목격 정보가 이어진다.':'낮에 보았던 흔적과 비슷한 자국이 밤에도 이어져 있다.'}`;inv.extraClues.push({id:'x'+inv.extraClues.length,name:`야간 추가 기록 · ${target.name}`,text,source:'낮 조사 기록과 야간 현장 대조',reliability:'mid',verified:true});inv.lastEvent=[surprise,text].filter(Boolean).join(' ');log(`${target.name}과 관련된 야간 추가 정보를 확보했다.`);saveInvestigation()}
+function selectNotebookNode(id){const inv=activeInv();if(!inv)return;if(!inv.pendingNode){inv.pendingNode=id;render();return}if(inv.pendingNode===id){inv.pendingNode=null;render();return}openConnectionEditor(inv.pendingNode,id,null)}
+function openConnectionEditor(a,b,editIndex=null){const q=qById(state.active.id),inv=activeInv(),existing=editIndex===null?null:inv.connections[editIndex];const nameA=notebookNodeName(a,q,inv),nameB=notebookNodeName(b,q,inv);openModal(`<button class="btn ghost close" id="closeModal">닫기</button><div class="eyebrow">Notebook / Evidence link</div><h2>${existing?'연결 수정':'단서 연결'}</h2><div class="notice blue"><b>${esc(nameA)}</b> ↔ <b>${esc(nameB)}</b></div><label for="relationType">관계 유형</label><select class="field" id="relationType" style="margin-top:6px">${RELATION_TYPES.map(t=>`<option value="${t.id}" ${existing?.type===t.id?'selected':''}>${t.name}</option>`).join('')}</select><label for="relationNote" style="display:block;margin-top:12px">직접 설명</label><textarea class="field" id="relationNote" rows="4" placeholder="두 단서가 어떤 관계라고 생각하는지 직접 적어보세요." style="width:100%;margin-top:6px">${esc(existing?.explanation||'')}</textarea><div class="modal-actions"><button class="btn" id="cancelLink">취소</button><button class="btn primary" id="saveLink">${existing?'수정 저장':'연결 저장'}</button></div>`);$('cancelLink').onclick=()=>{closeModal();inv.pendingNode=null;render()};$('saveLink').onclick=()=>{const type=$('relationType').value,note=$('relationNote').value.trim();if(!note){alert('두 단서의 관계를 직접 설명해 주세요.');return}if(editIndex===null){const duplicate=inv.connections.some(c=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a));if(duplicate){alert('이미 연결된 단서입니다. 기존 연결을 수정하거나 삭제해 주세요.');return}const item={a,b,type,explanation:note,insight:false};inv.connections.push(item);applyInsightRule(item)}else{const item=inv.connections[editIndex];item.type=type;item.explanation=note;item.insight=false;applyInsightRule(item)}inv.pendingNode=null;closeModal();saveInvestigation()}}
+function connectionMatchesInsight(connection,q,inv){const rule=INSIGHT_RULES[q.id];if(!rule||connection.type!==rule.relation)return false;const expected=[...rule.pair].sort().join(',');const linked=[connection.a,connection.b].filter(x=>x.startsWith('clue:')).map(x=>Number(x.split(':')[1])).sort((x,y)=>x-y).join(',');return expected===linked}
+function applyInsightRule(connection){const q=qById(state.active.id),inv=activeInv();if(!connectionMatchesInsight(connection,q,inv)||inv.unlockedInsights.includes(q.id))return;connection.insight=true;inv.unlockedInsights.push(q.id);inv.notifications.push(`단서 연결을 통해 새로운 조사 방향 '${INSIGHT_RULES[q.id].title}'이 해금되었다.`);log(`${q.title} — 수첩의 단서 연결로 '${INSIGHT_RULES[q.id].title}' 조사 방향 해금.`)}
+function performInsightFollowup(){const inv=activeInv(),q=qById(state.active.id);if(!inv||!inv.unlockedInsights.includes(q.id)||inv.followUpDone)return;clockAdvance(30);const rule=INSIGHT_RULES[q.id];inv.followUpDone=true;inv.extraClues.push({id:'x'+inv.extraClues.length,name:rule.title,text:rule.text,source:'수첩의 단서 연결 후속 조사',reliability:'high',verified:true});inv.lastEvent=`추가 조사 완료: ${rule.title}. ${rule.text}`;log(`${q.title} — 수첩에서 해금된 추가 조사를 완료했다. 30분 경과.`);saveInvestigation()}
+function deleteConnection(index){const inv=activeInv();if(!inv)return;inv.connections.splice(index,1);saveInvestigation()}
+function drawNotebookLines(){const canvas=$('notebookCanvas'),svg=$('notebookLines');if(!canvas||!svg)return;const box=canvas.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);svg.innerHTML='';const inv=activeInv(),q=qById(state.active.id),color=CASE_COLORS[q.id]||'#8daebc';(inv.connections||[]).forEach(c=>{const a=canvas.querySelector(`[data-note-node="${CSS.escape(c.a)}"]`),b=canvas.querySelector(`[data-note-node="${CSS.escape(c.b)}"]`);if(!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();const x1=ra.left-box.left+ra.width/2,y1=ra.top-box.top+ra.height/2,x2=rb.left-box.left+rb.width/2,y2=rb.top-box.top+rb.height/2;const ns='http://www.w3.org/2000/svg';const line=document.createElementNS(ns,'line');line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);line.setAttribute('stroke',color);line.setAttribute('stroke-width','2.5');line.setAttribute('stroke-linecap','round');line.setAttribute('opacity','.92');svg.appendChild(line)});}
+function bindEvents(){
+ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openQuest(b.dataset.open)));
+ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{currentTab=b.dataset.goto;render()}));
+ document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',()=>contactFaction(b.dataset.contact)));
+ document.querySelectorAll('[data-repair]').forEach(b=>b.addEventListener('click',()=>repairFile(Number(b.dataset.repair))));
+ document.querySelectorAll('[data-buygear]').forEach(b=>b.addEventListener('click',()=>buyGear(b.dataset.buygear)));
+ if($('endDay'))$('endDay').addEventListener('click',endDay);
+ if($('goBoard'))$('goBoard').addEventListener('click',()=>{currentTab='board';render()});
+ if($('goActive'))$('goActive').addEventListener('click',()=>{currentTab='board';renderActiveView()});
+ if($('useIntel'))$('useIntel').addEventListener('click',useIntel);
+ if($('upgradeSecurity'))$('upgradeSecurity').addEventListener('click',upgradeSecurity);
+ document.querySelectorAll('[data-invest-view]').forEach(b=>b.addEventListener('click',()=>selectInvestView(b.dataset.investView)));
+ document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>selectTarget(b.dataset.target)));
+ document.querySelectorAll('[data-observe]').forEach(b=>b.addEventListener('click',()=>observeTarget(b.dataset.observe)));
+ document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>performTargetAction(b.dataset.actionTarget,b.dataset.action)));
+ document.querySelectorAll('[data-night-follow]').forEach(b=>b.addEventListener('click',()=>followNightTrail(b.dataset.nightFollow)));
+ document.querySelectorAll('[data-note-node]').forEach(b=>b.addEventListener('click',()=>selectNotebookNode(b.dataset.noteNode)));
+ document.querySelectorAll('[data-delete-connection]').forEach(b=>b.addEventListener('click',()=>deleteConnection(Number(b.dataset.deleteConnection))));
+ document.querySelectorAll('[data-edit-connection]').forEach(b=>b.addEventListener('click',()=>{const inv=activeInv(),c=inv.connections[Number(b.dataset.editConnection)];if(c)openConnectionEditor(c.a,c.b,Number(b.dataset.editConnection))}));
+ if(document.querySelector('[data-insight-followup]'))document.querySelector('[data-insight-followup]').addEventListener('click',performInsightFollowup);
+ if($('notebookNotes'))$('notebookNotes').addEventListener('input',e=>{const inv=activeInv();inv.notes=e.target.value;persistOnly()});
+ if($('saveNotebookNotes'))$('saveNotebookNotes').addEventListener('click',()=>{const inv=activeInv();inv.notes=$('notebookNotes').value;persistOnly();alert('수첩 메모를 저장했습니다.')});
+ document.querySelectorAll('[data-report-text]').forEach(el=>el.addEventListener('input',e=>{const inv=activeInv(),id=e.target.dataset.reportText;inv.reportDraft[id]=inv.reportDraft[id]||{text:'',evidence:[],reason:''};inv.reportDraft[id].text=e.target.value;persistOnly()}));
+ document.querySelectorAll('[data-report-reason]').forEach(el=>el.addEventListener('input',e=>{const inv=activeInv(),id=e.target.dataset.reportReason;inv.reportDraft[id]=inv.reportDraft[id]||{text:'',evidence:[],reason:''};inv.reportDraft[id].reason=e.target.value;persistOnly()}));
+ document.querySelectorAll('[data-report-evidence]').forEach(el=>el.addEventListener('change',e=>{const inv=activeInv(),id=e.target.dataset.reportEvidence,evidenceId=String(e.target.value);inv.reportDraft[id]=inv.reportDraft[id]||{text:'',evidence:[],reason:''};const arr=inv.reportDraft[id].evidence=Array.isArray(inv.reportDraft[id].evidence)?inv.reportDraft[id].evidence.map(String):[];if(e.target.checked&&!arr.includes(evidenceId))arr.push(evidenceId);if(!e.target.checked)inv.reportDraft[id].evidence=arr.filter(x=>x!==evidenceId);persistOnly()}));
+ if($('submitReport'))$('submitReport').addEventListener('click',submitReport);
+ if($('abandonQuest'))$('abandonQuest').addEventListener('click',abandonQuest);
+ if($('notebookCanvas'))setTimeout(drawNotebookLines,0);
+}
+function normalizeKorean(s){return String(s||'').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'')}
+function evaluateField(field,text,reason,selected,truth,q,inv){const cfg=truth[field]||{groups:[],evidence:[]};const norm=normalizeKorean(text);let hit=0;for(const group of cfg.groups||[]){if(group.some(k=>norm.includes(normalizeKorean(k))))hit++}const textScore=(cfg.groups||[]).length?hit/cfg.groups.length:0;const nodes=notebookNodes(q,state.active,inv);const chosen=(selected||[]).map(String);const relevantNodes=chosen.map(id=>nodes.find(n=>n.id===id)).filter(Boolean);const relevant=relevantNodes.filter(n=>n.id.startsWith('clue:')&&(cfg.evidence||[]).includes(Number(n.id.split(':')[1]))).length+relevantNodes.filter(n=>n.id.startsWith('extra:')&&n.reliability!=='low'&&inv.unlockedInsights.length>0).length;const attached=chosen.length;const reasonBonus=String(reason||'').trim().length>=8?.05:String(reason||'').trim().length>0?.02:0;let score=textScore+reasonBonus;if(relevant>0)score=Math.min(1,score+(textScore>0?.10:.18));if(attached>0&&relevant===0)score=Math.max(0,score-.06);return {score:Math.min(1,score),hit,total:(cfg.groups||[]).length,relevant,attached,reasonWritten:!!String(reason||'').trim()}}
+function submitReport(){
+ const q=qById(state.active.id),a=state.active,inv=activeInv(),truth=REPORT_TRUTHS[q.id]||{};let total=0,detail=[];
+ REPORT_FIELDS.forEach(f=>{const draft=inv.reportDraft[f.id]||{text:'',evidence:[],reason:''};const result=evaluateField(f.id,draft.text,draft.reason,draft.evidence,truth,q,inv);total+=result.score;detail.push({field:f,answer:draft.text||'미작성',...result})});
+ let score=total/REPORT_FIELDS.length;const found=a.clues.length,discovered=a.clues.map(i=>q.clues[i]);const rawTrust=discovered.length?discovered.reduce((sum,c)=>sum+({high:1,mid:.7,low:.35}[c.reliability]||.35),0)/discovered.length:0;const trust=Math.min(1,rawTrust+(a.intelUsed?.08:0));
+ if(found===0)score=Math.min(score,.25);else if(found<Math.min(2,q.clues.length))score=Math.min(score,.62);
+ if(inv.unlockedInsights.length)score=Math.min(1,score+Math.min(.08,inv.unlockedInsights.length*.04));
+ let quality,rate,rep;if(score>=.88&&found>=q.clues.filter(c=>c.core).length&&trust>=.65){quality='완벽한 조사';rate=.30;rep=5}else if(score>=.72){quality='우수한 조사';rate=.15;rep=3}else if(score>=.52){quality='기본적인 조사';rate=0;rep=1}else if(score>=.30){quality='부실한 조사';rate=-.20;rep=-1}else{quality='매우 부실한 조사';rate=-.40;rep=-2}
+ if(state.gear.includes('recorder')&&discovered.some(c=>c.reliability==='mid')&&quality==='기본적인 조사'){quality='우수한 조사';rate=.15;rep=2}
+ const base=a.contract,paid=Math.max(0,Math.round(base*(1+rate)));state.money+=paid;state.weeklyIncome+=paid;state.rep=Math.max(0,state.rep+rep);const faction=q.faction;state.relations[faction]=Math.max(-100,Math.min(100,(state.relations[faction]||0)+(quality==='완벽한 조사'?5:quality==='우수한 조사'?3:quality==='기본적인 조사'?1:-2)));
+ state.completed.push(q.id);state.cooldowns[q.id]=state.day+2;state.available=state.available.filter(x=>x!==q.id);if(state.nextPool.length)state.available.push(state.nextPool.shift());if(state.completed.length>=3)state.unlockedMain=true;
+ const summary=REPORT_FIELDS.map(f=>`${f.label} ${inv.reportDraft[f.id]?.text||'미작성'} · 근거 ${Array.isArray(inv.reportDraft[f.id]?.evidence)?inv.reportDraft[f.id].evidence.length:0}건`).join(' / ');
+ state.archives.unshift({id:q.id,title:q.title,day:state.day,quality,cluesFound:found,cluesTotal:q.clues.length,trust,conclusion:summary,reportFields:clone(inv.reportDraft),reportScore:score,connections:inv.connections.length});state.archives=state.archives.slice(0,30);if(state.gear.includes('camera'))state.archives[0].photoRecord=true;
+ state.active=null;log(`${q.title} — ${quality}. ${money(paid)} 획득.`);save();
+ let body=`<div class="eyebrow">Six-question investigation report</div><h2>${quality}</h2><div class="big-number">+${money(paid)}</div><p>계약 보수 ${money(base)} · 조사 결과 변동 <b>${rate>0?'+':''}${Math.round(rate*100)}%</b></p><div class="notice">보고서 정확도 ${Math.round(score*100)}%<br>확보 단서 ${found} / ${q.clues.length}<br>정보 신뢰도 평균 ${Math.round(trust*100)}%<br>유효한 단서 연결 ${inv.unlockedInsights.length}개</div><div class="report-result-grid">${detail.map(x=>`<div class="report-result"><b>${x.field.label} · ${Math.round(x.score*100)}%</b>${esc(x.answer)}<div class="small-muted">근거 첨부 ${x.relevant}/${x.attached}개 관련 · 설명 ${x.reasonWritten?'작성':'미작성'}</div></div>`).join('')}</div><p class="small">${esc(FACTIONS[faction].name)}과의 관계가 변했습니다. 보고서는 자료실에 보관되었습니다.</p><button class="btn primary" id="finishResult">사무실로 돌아가기</button>`;
+ openModal(body);$('finishResult').onclick=()=>{closeModal();currentTab='office';render()};
+}
+// ======================= END MARK-3 INVESTIGATION SYSTEM =======================
+
 $('resetBtn').onclick=()=>{if(confirm('프로토타입 진행 상황을 모두 초기화할까요? 이 브라우저에 저장된 잔향의 데이터가 삭제됩니다.')){state=freshState();currentTab='office';save();closeModal()}};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){currentTab=b.dataset.tab;render()}});
 // The board view becomes the active investigation screen while a contract is underway.
